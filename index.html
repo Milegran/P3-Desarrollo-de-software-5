@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos Panamá - Venta de Boletos</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Pantalla 1: Página Principal -->
+    <div id="home-screen" class="screen active">
+        <header class="modern-header">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Eventos Panamá</h1>
+                    <div class="gradient-bar"></div>
+                </div>
+                <p class="event-subtitle">Concierto Exclusivo • Estadio Roberto Durán</p>
+            </div>
+        </header>
+        
+        <main class="container">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h2 class="hero-title">¡Vive la Experiencia!</h2>
+                    <p class="hero-date">15 Diciembre 2025 • 7:00 PM</p>
+                    <p class="hero-location">Estadio Roberto Durán, Ciudad de Panamá</p>
+                    
+                    <div class="cta-section">
+                        <button id="start-purchase" class="btn-modern-primary">
+                            <span class="btn-icon">🎵</span>
+                            Comprar Boletos
+                        </button>
+                        <div class="pulse-dot"></div>
+                    </div>
+                </div>
+                
+                <div class="ticket-showcase">
+                    <div class="ticket-card vip">
+                        <div class="ticket-header">
+                            <h3>VIP</h3>
+                            <div class="ticket-badge">Premium</div>
+                        </div>
+                        <div class="ticket-price">$50.00</div>
+                        <div class="ticket-features">
+                            <p>• Asientos preferenciales</p>
+                            <p>• Acceso a área exclusiva</p>
+                            <p>• Servicio prioritario</p>
+                        </div>
+                    </div>
+                    
+                    <div class="ticket-card butacas">
+                        <div class="ticket-header">
+                            <h3>Butacas</h3>
+                            <div class="ticket-badge">Comfort</div>
+                        </div>
+                        <div class="ticket-price">$30.00</div>
+                        <div class="ticket-features">
+                            <p>• Vista perfecta al escenario</p>
+                            <p>• Espacio amplio</p>
+                            <p>• Sonido de calidad</p>
+                        </div>
+                    </div>
+                    
+                    <div class="ticket-card general">
+                        <div class="ticket-header">
+                            <h3>General</h3>
+                            <div class="ticket-badge">Popular</div>
+                        </div>
+                        <div class="ticket-price">$15.00</div>
+                        <div class="ticket-features">
+                            <p>• Ambiente festivo</p>
+                            <p>• Zona de baile</p>
+                            <p>• Experiencia única</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Pantalla 2: Formulario de Compra -->
+    <div id="purchase-screen" class="screen">
+        <header class="modern-header">
+            <div class="header-content">
+                <h1>Comprar Boletos</h1>
+                <button id="back-to-home" class="btn-modern-secondary">
+                    ← Volver
+                </button>
+            </div>
+        </header>
+        
+        <main class="container">
+            <div class="purchase-container">
+                <div class="form-section">
+                    <h2 class="section-title">Información del Cliente</h2>
+                    <form id="purchase-form" class="modern-form">
+                        <div class="input-group">
+                            <div class="floating-label">
+                                <input type="text" id="customer-name" required>
+                                <label for="customer-name">Nombre Completo</label>
+                                <div class="input-icon">👤</div>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <div class="floating-label">
+                                <input type="email" id="customer-email" required>
+                                <label for="customer-email">Correo Electrónico</label>
+                                <div class="input-icon">✉️</div>
+                            </div>
+                        </div>
+                        
+                        <h2 class="section-title">Selección de Boletos</h2>
+                        
+                        <div class="ticket-selector">
+                            <div class="ticket-option">
+                                <div class="ticket-info">
+                                    <h4>VIP</h4>
+                                    <p class="ticket-desc">Experiencia Premium</p>
+                                    <p class="ticket-price-display">$50.00 c/u</p>
+                                </div>
+                                <div class="quantity-selector">
+                                    <button type="button" class="qty-btn minus" data-type="vip">-</button>
+                                    <input type="number" id="vip-tickets" min="0" value="0" readonly>
+                                    <button type="button" class="qty-btn plus" data-type="vip">+</button>
+                                </div>
+                            </div>
+                            
+                            <div class="ticket-option">
+                                <div class="ticket-info">
+                                    <h4>Butacas</h4>
+                                    <p class="ticket-desc">Comodidad Garantizada</p>
+                                    <p class="ticket-price-display">$30.00 c/u</p>
+                                </div>
+                                <div class="quantity-selector">
+                                    <button type="button" class="qty-btn minus" data-type="butacas">-</button>
+                                    <input type="number" id="butacas-tickets" min="0" value="0" readonly>
+                                    <button type="button" class="qty-btn plus" data-type="butacas">+</button>
+                                </div>
+                            </div>
+                            
+                            <div class="ticket-option">
+                                <div class="ticket-info">
+                                    <h4>General</h4>
+                                    <p class="ticket-desc">Ambiente Festivo</p>
+                                    <p class="ticket-price-display">$15.00 c/u</p>
+                                </div>
+                                <div class="quantity-selector">
+                                    <button type="button" class="qty-btn minus" data-type="general">-</button>
+                                    <input type="number" id="general-tickets" min="0" value="0" readonly>
+                                    <button type="button" class="qty-btn plus" data-type="general">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="total-display">
+                            <div class="total-content">
+                                <span class="total-label">Total a Pagar:</span>
+                                <span id="total-amount" class="total-amount">$0.00</span>
+                            </div>
+                            <div class="payment-methods">
+                                <span>💳 Aceptamos todas las tarjetas</span>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-modern-primary btn-full">
+                            <span class="btn-icon">🎫</span>
+                            Continuar al Resumen
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Pantalla 3: Resumen de Compra -->
+    <div id="summary-screen" class="screen">
+        <header class="modern-header">
+            <div class="header-content">
+                <h1>Resumen de Compra</h1>
+            </div>
+        </header>
+        
+        <main class="container">
+            <div class="summary-container">
+                <div id="order-summary" class="order-summary">
+                    <!-- Los detalles de la compra se cargarán aquí dinámicamente -->
+                </div>
+                
+                <div class="confirmation-actions">
+                    <button id="confirm-purchase" class="btn-modern-success">
+                        <span class="btn-icon">✅</span>
+                        Confirmar Compra
+                    </button>
+                    <button id="back-to-purchase" class="btn-modern-secondary">
+                        <span class="btn-icon">↶</span>
+                        Modificar Compra
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Pantalla 4: Historial de Ventas -->
+    <div id="history-screen" class="screen">
+        <header class="modern-header">
+            <div class="header-content">
+                <h1>Historial de Ventas</h1>
+                <button id="back-to-home-from-history" class="btn-modern-secondary">
+                    ← Inicio
+                </button>
+            </div>
+        </header>
+        
+        <main class="container">
+            <div id="sales-history" class="history-container">
+                <!-- El historial de ventas se cargará aquí dinámicamente -->
+            </div>
+        </main>
+    </div>
+    
+    <!-- Pantalla 5: Estadísticas -->
+    <div id="stats-screen" class="screen">
+        <header class="modern-header">
+            <div class="header-content">
+                <h1>Estadísticas y Reportes</h1>
+                <button id="back-to-home-from-stats" class="btn-modern-secondary">
+                    ← Inicio
+                </button>
+            </div>
+        </header>
+        
+        <main class="container">
+            <div class="stats-container">
+                <div class="stats-grid">
+                    <div class="stat-card total-revenue">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <h3 id="total-revenue">$0.00</h3>
+                            <p>Ingresos Totales</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card total-tickets">
+                        <div class="stat-icon">🎫</div>
+                        <div class="stat-info">
+                            <h3 id="total-tickets">0</h3>
+                            <p>Boletos Vendidos</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card total-sales">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <h3 id="total-sales">0</h3>
+                            <p>Ventas Realizadas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card avg-ticket">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-info">
+                            <h3 id="avg-ticket">$0.00</h3>
+                            <p>Ticket Promedio</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <h3>Distribución de Boletos por Categoría</h3>
+                        <canvas id="ticketsPieChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>Ingresos por Categoría</h3>
+                        <canvas id="revenueBarChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="category-breakdown">
+                    <h3>Desglose por Categoría</h3>
+                    <div id="category-stats" class="category-stats">
+                        <!-- Las estadísticas por categoría se cargarán aquí -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Navegación global mejorada -->
+    <nav class="modern-nav">
+        <div class="nav-container">
+            <button id="nav-home" class="nav-btn active" data-tooltip="Inicio">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Inicio</span>
+            </button>
+            <button id="nav-history" class="nav-btn" data-tooltip="Historial">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Historial</span>
+            </button>
+            <button id="nav-stats" class="nav-btn" data-tooltip="Estadísticas">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Estadísticas</span>
+            </button>
+        </div>
+    </nav>
+    
+    <script src="script.js"></script>
+</body>
+</html>
